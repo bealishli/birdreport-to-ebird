@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>观鸟记录转eBird</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 头部 -->
+    <header class="header">
+      <div class="logo">🐦</div>
+      <h1>观鸟记录 → eBird</h1>
+    </header>
+
+    <!-- 状态提示 -->
+    <div id="statusBar" class="status-bar">
+      <span id="statusIcon">⏳</span>
+      <span id="statusText">检测页面中...</span>
+    </div>
+
+    <!-- 提取按钮 -->
+    <button id="extractBtn" class="btn btn-primary" disabled>
+      🔍 从当前页面提取数据
+    </button>
+
+    <!-- 数据编辑区 -->
+    <div id="dataSection" class="data-section" style="display:none;">
+      <h2>📋 观测信息</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>报告编号</label>
+          <input type="text" id="reportNo" placeholder="自动填充">
+        </div>
+        <div class="form-group">
+          <label>观测者</label>
+          <input type="number" id="observerCount" value="1" min="1" style="width:60px">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>观测日期</label>
+          <input type="date" id="obsDate">
+        </div>
+        <div class="form-group">
+          <label>开始时间</label>
+          <input type="time" id="startTime" value="06:00">
+        </div>
+        <div class="form-group">
+          <label>持续(分钟)</label>
+          <input type="number" id="duration" value="60" min="1" style="width:70px">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>地点名称</label>
+        <input type="text" id="locationName" placeholder="观测地点">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>纬度</label>
+          <input type="text" id="latitude" placeholder="39.9">
+        </div>
+        <div class="form-group">
+          <label>经度</label>
+          <input type="text" id="longitude" placeholder="116.4">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>省份缩写</label>
+          <input type="text" id="state" value="BJ" maxlength="4" style="width:70px">
+        </div>
+        <div class="form-group">
+          <label>国家代码</label>
+          <input type="text" id="countryCode" value="CN" maxlength="2" style="width:70px">
+        </div>
+        <div class="form-group">
+          <label>协议类型</label>
+          <select id="protocol">
+            <option value="Stationary">Stationary 定点</option>
+            <option value="Traveling">Traveling 行进</option>
+            <option value="Incidental">Incidental 随意</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>提交备注</label>
+        <input type="text" id="comments" placeholder="可选">
+      </div>
+
+      <!-- 鸟种列表 -->
+      <h2>🐤 鸟种列表 (<span id="birdCount">0</span> 种)</h2>
+      <div class="bird-list-header">
+        <span class="col-name">中文名</span>
+        <span class="col-latin">拉丁名</span>
+        <span class="col-count">数量</span>
+        <span class="col-action"></span>
+      </div>
+      <div id="birdList" class="bird-list"></div>
+
+      <!-- 操作按钮 -->
+      <div class="action-buttons">
+        <button id="downloadBtn" class="btn btn-success">📥 下载 eBird CSV</button>
+        <button id="addBirdBtn" class="btn btn-small">＋ 添加鸟种</button>
+      </div>
+    </div>
+
+    <!-- 使用说明 -->
+    <details class="help-section">
+      <summary>📖 使用说明</summary>
+      <ol>
+        <li>打开中国观鸟记录中心的<b>定点记详情页</b></li>
+        <li>点击本插件的"从当前页面提取数据"按钮</li>
+        <li>检查并编辑提取的数据</li>
+        <li>点击"下载 eBird CSV"生成文件</li>
+        <li>在 eBird 网站上传 CSV 文件</li>
+      </ol>
+      <p class="help-note">提示：如果自动提取不完整，可手动编辑修正。</p>
+    </details>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "观鸟记录转eBird",
+  "version": "1.2.0",
+  "description": "将中国观鸟记录中心(birdreport.cn)的定点记数据一键转换为eBird上传CSV格式",
+  "short_description": "一键将观鸟记录中心定点记数据转换为eBird CSV格式",
+  "default_locale": "zh_CN",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.birdreport.cn/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,368 @@
+/* ==================== 全局 ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #f0f4f8;
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.app {
+  padding: 12px;
+}
+
+/* ==================== 头部 ==================== */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e8ecf0;
+}
+
+.logo {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.header h1 {
+  font-size: 16px;
+  color: #1e88e5;
+  font-weight: 700;
+}
+
+/* ==================== 状态栏 ==================== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.status-bar.ok {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-bar.error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* ==================== 按钮 ==================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1e88e5, #1565c0);
+  color: white;
+  margin-bottom: 12px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1565c0, #0d47a1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.4);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  color: white;
+  flex: 1;
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+  transform: translateY(-1px);
+}
+
+.btn-small {
+  background: #e3f2fd;
+  color: #1565c0;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  width: auto;
+  font-weight: 500;
+}
+
+.btn-small:hover {
+  background: #bbdefb;
+}
+
+/* ==================== 数据区 ==================== */
+.data-section {
+  background: white;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.data-section h2 {
+  font-size: 14px;
+  color: #37474f;
+  margin: 12px 0 8px 0;
+  padding-top: 8px;
+  border-top: 1px solid #eceff1;
+}
+
+.data-section h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ==================== 表单 ==================== */
+.form-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.form-group {
+  flex: 1;
+  margin-bottom: 6px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  color: #78909c;
+  margin-bottom: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #cfd8dc;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #37474f;
+  background: #fafafa;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #1e88e5;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+}
+
+/* ==================== 鸟种列表 ==================== */
+.bird-list-header {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: #eceff1;
+  border-radius: 6px 6px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #78909c;
+}
+
+.bird-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #eceff1;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+}
+
+.bird-item {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 12px;
+  transition: background 0.15s;
+}
+
+.bird-item:hover {
+  background: #e3f2fd;
+}
+
+.bird-item:last-child {
+  border-bottom: none;
+}
+
+.col-name {
+  width: 100px;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.col-latin {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #78909c;
+  font-style: italic;
+  font-size: 11px;
+}
+
+.col-count {
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.col-count input {
+  width: 36px;
+  padding: 2px 4px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.col-action {
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  color: #ef5350;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.btn-remove:hover {
+  opacity: 1;
+}
+
+/* ==================== 操作按钮区 ==================== */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+/* ==================== 使用说明 ==================== */
+.help-section {
+  margin-top: 12px;
+  padding: 10px;
+  background: #e8f5e9;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.help-section summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 6px;
+}
+
+.help-section ol {
+  padding-left: 20px;
+  color: #558b2f;
+  line-height: 1.8;
+}
+
+.help-note {
+  margin-top: 6px;
+  color: #689f38;
+  font-style: italic;
+}
+
+/* ==================== 滚动条美化 ==================== */
+.bird-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.bird-list::-webkit-scrollbar-thumb {
+  background: #cfd8dc;
+  border-radius: 4px;
+}
+
+.bird-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==================== Toast 提示 ==================== */
+.toast {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 2s forwards;
+  pointer-events: none;
+}
+
+.toast.success {
+  background: #43a047;
+  color: white;
+}
+
+.toast.error {
+  background: #e53935;
+  color: white;
+}
+
+.toast.info {
+  background: #1e88e5;
+  color: white;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
